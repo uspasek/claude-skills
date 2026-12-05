@@ -360,8 +360,8 @@ severity essay. If the reporter genuinely has a theory about the cause, it goes 
 Additional info as one line, flagged as a guess.
 
 **Steps are literal.** Numbered, one action each, starting from a state anyone can
-reach. "Go to the booking page" is not a step if you have to be a signed-in member
-with a particular membership to see it. Say that.
+reach. "Go to the booking page" is not a step if you have to be a signed-in customer
+with a particular plan to see it. Say that.
 
 **Actual result includes the silence.** "Nothing happens, no error, no spinner"
 tells a dev far more than "does not work".

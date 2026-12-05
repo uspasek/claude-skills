@@ -286,7 +286,7 @@ def main(run, post):
         facts.append("<li><strong>Build:</strong> Not captured</li>")
     facts.append(f"<li><strong>Health:</strong> CI suite {esc(b.get('ci_suite', 'Not captured'))}"
                  + (f", {esc(r['env'])} smoke {esc(r['smoke'])}" if r.get("smoke") else "") + "</li>")
-    who = ", ".join(x for x in (t.get("member"), t.get("admin") and f"admin {t['admin']}") if x)
+    who = ", ".join(x for x in (t.get("customer"), t.get("admin") and f"admin {t['admin']}") if x)
     facts.append(f"<li><strong>Tested on:</strong> Chrome, {esc(t.get('viewport', 'Not captured'))}" + (f", {esc(who)}" if who else "") + "</li>")
     out.append("<ul>" + "".join(facts) + "</ul>")
 

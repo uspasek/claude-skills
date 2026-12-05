@@ -31,7 +31,7 @@ Field reference: `<skill>/config.md`. Worked examples: `<skill>/examples/`.
 |---|---|
 | `jira.site`, `jira.cloudId`, `jira.project` | All Jira calls; `cloudId` for every Atlassian MCP call |
 | `repo`, `ci.*`, `envs.<ENV>.branch/deploy_job` | Proving the fix is deployed (`build-proof.sh`) |
-| `envs.<ENV>.urls` | Where to test (member, admin, any other surface) |
+| `envs.<ENV>.urls` | Where to test (customer, admin, any other surface) |
 | `statuses` | Status → env to test on, and the approve / fail statuses |
 | `browser` | Chrome profile name and viewport |
 | `smoke` | The smoke steps (step 3) |
@@ -149,7 +149,7 @@ author mapped to Jira. Only ask if a FAIL needs an assignee and neither exists.
      what, then rerun). Native-app-only: `NOT_TESTED`, "needs the native app".
 - **Effort cap:** at most 2 attempts on each route. A route that fails twice moves to
   the next one.
-- Backend tickets still get UI regressions on the nearest admin or member screen.
+- Backend tickets still get UI regressions on the nearest admin or customer screen.
 
 ### 3. Browser, sign-in, smoke
 1. Claude in Chrome: `list_connected_browsers`. The extension does not report the

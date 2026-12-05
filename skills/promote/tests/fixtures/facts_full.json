@@ -44,7 +44,7 @@
         "id": "dm-2",
         "level": "CRITICAL",
         "kind": "column_renamed",
-        "table": "member_preferences",
+        "table": "customer_preferences",
         "column": "notify_sms",
         "before": "notify_sms",
         "after": "sms_opt_in",
@@ -95,7 +95,7 @@
         "level": "OK",
         "kind": "column_added",
         "table": "events",
-        "column": "max_tickets_per_member",
+        "column": "max_tickets_per_customer",
         "before": "",
         "after": "integer",
         "action": ""
@@ -117,7 +117,7 @@
         "roll_forward_only": true
       },
       {
-        "name": "m20261105_000002_add_max_tickets_per_member.rs",
+        "name": "m20261105_000002_add_max_tickets_per_customer.rs",
         "roll_forward_only": false
       },
       {
@@ -150,7 +150,7 @@
       },
       {
         "id": "cfg-3",
-        "name": "MEMBER_RESEND_DELAY_SECS",
+        "name": "CUSTOMER_RESEND_DELAY_SECS",
         "env": "PROD",
         "before": "600",
         "after": "900",
@@ -231,7 +231,7 @@
     "prs": [
       {
         "number": 441,
-        "title": "feat: EX-101 member self service cancellation with refund",
+        "title": "feat: EX-101 customer self service cancellation with refund",
         "url": "https://github.com/example-org/example-service/pull/441",
         "keys": [
           "EX-101"
@@ -353,7 +353,7 @@
         "id": "EX-101",
         "key": "EX-101",
         "url": "https://example.atlassian.net/browse/EX-101",
-        "summary": "Member self service cancellation with refund",
+        "summary": "Customer self service cancellation with refund",
         "status": "UAT Approved",
         "tested": true,
         "qa_comment_url": "https://example.atlassian.net/browse/EX-101?focusedCommentId=9001"

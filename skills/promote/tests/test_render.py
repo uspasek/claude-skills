@@ -113,7 +113,7 @@ class Validate(unittest.TestCase):
     def test_validate_flags_long_line_dash_and_tbd(self):
         lines = self.copy["lines"]
         lines["EX-101"] = "x" * 141
-        lines["EX-102"] = "Members get an email \u2014 with the refund."
+        lines["EX-102"] = "Customers get an email \u2014 with the refund."
         lines["EX-103"] = "Managers see revenue \u2013 live."
         lines["EX-104"] = "Wording TBD."
         lines["EX-105"] = "Pause one ticket type. Resume it later."
@@ -432,7 +432,7 @@ class Detail(unittest.TestCase):
 
     def test_html_escapes_ticket_summary(self):
         self.facts["scope"]["tickets"][0]["summary"] = "Fix <script>alert(1)</script> & co"
-        self.copy["lines"]["EX-102"] = "Members see <b>bold</b> text."
+        self.copy["lines"]["EX-102"] = "Customers see <b>bold</b> text."
         html = self.build()
         self.assertNotIn("<script>", html)
         self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt; &amp; co", html)
@@ -612,7 +612,7 @@ class Output(unittest.TestCase):
             facts = load("facts_full.json")
             facts["scope"]["tickets"][0]["summary"] = "Caf\u00e9 r\u00e9sum\u00e9 \u00fcber \u65e5\u672c"
             copy = load("copy_full.json")
-            copy["lines"]["EX-101"] = "Members in Malm\u00f6 and S\u00e3o Paulo can cancel their own bookings."
+            copy["lines"]["EX-101"] = "Customers in Malm\u00f6 and Z\u00fcrich can cancel their own bookings."
             for name, data in (("facts.json", facts), ("copy.json", copy)):
                 with open(os.path.join(tmp, name), "w", encoding="utf-8") as f:
                     json.dump(data, f, ensure_ascii=False)
@@ -629,7 +629,7 @@ class Output(unittest.TestCase):
                 with open(os.path.join(tmp, "out", name), encoding="utf-8") as f:
                     page = f.read()
                 self.assertIn("Caf\u00e9 r\u00e9sum\u00e9 \u00fcber \u65e5\u672c", page)
-                self.assertIn("Malm\u00f6 and S\u00e3o Paulo", page)
+                self.assertIn("Malm\u00f6 and Z\u00fcrich", page)
 
     def fake_chrome(self, tmp, body):
         path = os.path.join(tmp, "fake-chrome")

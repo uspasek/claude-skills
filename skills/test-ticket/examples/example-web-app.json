@@ -15,7 +15,7 @@
       "branch": "develop",
       "deploy_job": "deploy_dev / helm",
       "urls": {
-        "member": "https://example-web-app-develop.staging.example.com",
+        "customer": "https://example-web-app-develop.staging.example.com",
         "admin": "https://example-web-app-develop.staging.example.com/admin"
       }
     },
@@ -23,7 +23,7 @@
       "branch": "uat",
       "deploy_job": "deploy_uat / helm",
       "urls": {
-        "member": "https://example-web-app-uat.staging.example.com",
+        "customer": "https://example-web-app-uat.staging.example.com",
         "admin": "https://example-web-app-uat.staging.example.com/admin"
       }
     }
@@ -35,7 +35,7 @@
   "developer": { "in_progress": "In Progress", "ready": ["In Review", "Ready for QA", "Ready for UAT"] },
   "browser": { "profile": "QA", "viewport": [390, 844] },
   "smoke": [
-    "Member root (/) loads and is not a sign-in screen",
+    "Customer root (/) loads and is not a sign-in screen",
     "Open one product: options list with prices",
     "Add one option: the basket summary shows it with charges",
     "Stop before payment. No order"

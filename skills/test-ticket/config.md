@@ -17,7 +17,7 @@ One file per project, committed at `<repo>/.claude/test-ticket.json`. Check it w
 | `envs` | yes | Ordered map, nearest first (e.g. DEV, QA, UAT). The order is the old-build ladder |
 | `envs.<ENV>.branch` | yes | Branch whose pushes deploy that env |
 | `envs.<ENV>.deploy_job` | yes | Job name exactly as `gh run view --json jobs` shows it, e.g. `deploy_dev / helm` |
-| `envs.<ENV>.urls` | yes | `{ "<surface>": "<url>" }`, e.g. `member`, `admin` |
+| `envs.<ENV>.urls` | yes | `{ "<surface>": "<url>" }`, e.g. `customer`, `admin` |
 | `statuses` | yes | List, first match wins: `{ "match": [status, ...], "env": "<ENV>", "approve": "<status>", "fail": "<status>" }`. A ticket whose status matches no entry is written back with the first entry whose `env` is the env it was tested on, so give every env you test on an entry |
 | `developer.in_progress` | no | Status meaning "being built" (default `In Progress`) |
 | `developer.ready` | no | Statuses meaning "ready for test" (default: every `statuses[].match`) |
