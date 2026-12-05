@@ -1,0 +1,110 @@
+{
+  "key": "EX-205",
+  "env": "DEV",
+  "bug": true,
+  "build": {
+    "sha": "5e0f76a1c2d3",
+    "deployed_at": "2026-10-06 13:02 CEST",
+    "ci_run": "https://github.com/your-org/example-web-app/actions/runs/1",
+    "ci_suite": "success",
+    "fix_prs": [
+      {
+        "number": 603,
+        "merge": "5e0f76a1c2d3"
+      }
+    ]
+  },
+  "smoke": "PASS",
+  "old_build": "QA 7c1d2e3f4 (fix not on it)",
+  "tested": {
+    "at": "2026-10-06 14:20 CEST",
+    "by": "Tester Name",
+    "member": "Standard member, test account",
+    "admin": null,
+    "viewport": "iPhone 390×844"
+  },
+  "checks": [
+    {
+      "kind": "repro",
+      "text": "Original repro, as reported",
+      "result": "PASS",
+      "shot": "check-1.png",
+      "request": "POST /bookings/confirm → 200, ref BK-88213",
+      "before": {
+        "result": "bug seen",
+        "shot": "check-1-before.png"
+      }
+    },
+    {
+      "kind": "criterion",
+      "text": "Confirm shows the booking reference",
+      "result": "FAIL",
+      "shot": "check-2.png",
+      "request": "POST /bookings/confirm → 500",
+      "fail": {
+        "steps": [
+          "Open /products/sample-service",
+          "Pick Sample Service 60",
+          "Tap Confirm"
+        ],
+        "expected": "Confirmation screen with the booking reference",
+        "actual": "blank white page, no message, no way back",
+        "url": "/checkout/confirm",
+        "console": "TypeError: ref is undefined"
+      }
+    },
+    {
+      "kind": "criterion",
+      "text": "Add-on appears on the summary",
+      "result": "BLOCKED",
+      "why": "needs 3b, quantity add-on, owner Dev (test-data-requirements row)",
+      "to_close": "Dev seeds a quantity add-on on Sample Service 60 on DEV, then rerun /test-ticket (only this row is retested)"
+    },
+    {
+      "kind": "criterion",
+      "text": "Failure writes last_error",
+      "result": "PASS",
+      "proof": "ci",
+      "test": "update_failure_records_last_error",
+      "script": "cargo test -p app update_failure_records_last_error",
+      "ci_why": "the last_error write is in the DB, which no page or admin screen shows",
+      "before": {
+        "test": "update_failure_records_last_error",
+        "sha": "9f8e7d6c5",
+        "fix_sha": "5e0f76a1c",
+        "result": "failed",
+        "log": "old-vs-new-603.log"
+      },
+      "files": [
+        "old-vs-new-603.log"
+      ]
+    },
+    {
+      "kind": "criterion",
+      "text": "Reference survives a reload",
+      "result": "PASS",
+      "carried": {
+        "run": "2026-10-05 16:10",
+        "proof": "check-3.png in that comment",
+        "how": "browser"
+      }
+    },
+    {
+      "kind": "regression",
+      "text": "TC-BK-04 Book a single treatment",
+      "result": "PASS",
+      "shot": "check-4.png"
+    }
+  ],
+  "console": "1 error, see check 2",
+  "recording": "EX-205-run.gif",
+  "log": "run-log.txt",
+  "cleanup": [
+    "BK-88213 cancelled"
+  ],
+  "developer": {
+    "name": "Dev Name",
+    "accountId": "abc123",
+    "rule": "assignee when it last left In Progress"
+  }
+}

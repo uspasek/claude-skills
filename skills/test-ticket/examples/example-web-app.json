@@ -1,0 +1,55 @@
+{
+  "$comment": "Placeholder example. Copy to <repo>/.claude/test-ticket.json and replace every value. Field reference: config.md.",
+  "name": "Example web app (EX)",
+  "jira": {
+    "site": "https://your-site.atlassian.net",
+    "cloudId": "00000000-0000-0000-0000-000000000000",
+    "project": "EX",
+    "keychain_service": "jira-api-token"
+  },
+  "repo": "your-org/example-web-app",
+  "ci": { "workflow": "CI", "suite_job": "test" },
+  "build_proof": { "strategy": "ci-deploy-job" },
+  "envs": {
+    "TEST": {
+      "branch": "develop",
+      "deploy_job": "deploy_dev / helm",
+      "urls": {
+        "member": "https://example-web-app-develop.staging.example.com",
+        "admin": "https://example-web-app-develop.staging.example.com/admin"
+      }
+    },
+    "UAT": {
+      "branch": "uat",
+      "deploy_job": "deploy_uat / helm",
+      "urls": {
+        "member": "https://example-web-app-uat.staging.example.com",
+        "admin": "https://example-web-app-uat.staging.example.com/admin"
+      }
+    }
+  },
+  "statuses": [
+    { "match": ["Ready for UAT", "In UAT"], "env": "UAT", "approve": "UAT Approved", "fail": "UAT Failed" },
+    { "match": ["Ready for QA", "In QA"], "env": "TEST", "approve": "QA Approved", "fail": "QA Failed" }
+  ],
+  "developer": { "in_progress": "In Progress", "ready": ["In Review", "Ready for QA", "Ready for UAT"] },
+  "browser": { "profile": "QA", "viewport": [390, 844] },
+  "smoke": [
+    "Member root (/) loads and is not a sign-in screen",
+    "Open one product: options list with prices",
+    "Add one option: the basket summary shows it with charges",
+    "Stop before payment. No order"
+  ],
+  "regression_cases": "tests/",
+  "test_data": null,
+  "run_rules": [
+    "Payments go through the staging payment sandbox only. Never type a card number: ask the user.",
+    "An order made by a check is cancelled before the Jira write, and its reference is logged.",
+    "Admin settings changed by a check are put back and logged.",
+    "Shared test account: clear its basket before the first check. If its state changes under the run, clear it and retry that check once before calling it BLOCKED."
+  ],
+  "old_vs_new": {
+    "runner": "cargo",
+    "strip_env": ["DATABASE_URL"]
+  }
+}

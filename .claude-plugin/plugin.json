@@ -1,0 +1,25 @@
+{
+  "name": "mikes-skills",
+  "version": "0.9.1",
+  "description": "Jira and delivery skills, configured per repo: QA a ticket on a deployed env with proof (test-ticket), implement a ticket end to end (implement-ticket), raise a well-formed bug (bug-internal), review a PR (pr-review), work a RAID log (raid), build the weekly programme report deck (programme-report), show what differs between environments (envs-diff), investigate a reported problem with proof (investigate), keep a FigJam roadmap timeline up to date every week (roadmap) and check a promotion between environments, report it to the client and open its PR (promote).",
+  "author": {
+    "name": "Michael Paslawski"
+  },
+  "keywords": [
+    "qa",
+    "jira",
+    "testing",
+    "browser",
+    "evidence",
+    "code-review",
+    "bugs",
+    "raid",
+    "reporting",
+    "implementation",
+    "environments",
+    "investigation",
+    "root-cause",
+    "roadmap",
+    "release"
+  ]
+}

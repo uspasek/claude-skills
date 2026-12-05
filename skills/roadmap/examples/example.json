@@ -1,0 +1,24 @@
+{
+  "title": "Acme Delivery  ·  Q1 2027",
+  "audience": "Client programme director: high-level view",
+  "board": {
+    "url": "https://www.figma.com/board/XXXXXXXX/Acme-roadmap?node-id=1-2",
+    "page_id": "1:2",
+    "parent_node_id": "1:2",
+    "section_name": "Acme Q1 timeline",
+    "position": {"x": 0, "y": 0}
+  },
+  "quarter": {"start": "2027-01-04", "weeks": 12},
+  "lanes": [
+    {"key": "support", "label": "SUPPORT", "color": "#FF78D5", "band": true},
+    {"key": "web", "label": "WEB", "color": "#FFC2EC"},
+    {"key": "app", "label": "APP", "color": "#DCCCFF"},
+    {"key": "partner", "label": "PARTNER", "color": "#FFECBD", "separate": true, "note": "Separate team", "pills": false}
+  ],
+  "sources": {
+    "transcripts": ["docs/meetings"],
+    "jira": {"cloudId": "acme.atlassian.net", "queries": {"web": "project = WEB AND updated >= -14d"}},
+    "slack": {"search": ["release", "blocked"]}
+  },
+  "out_dir": ".local/roadmap"
+}

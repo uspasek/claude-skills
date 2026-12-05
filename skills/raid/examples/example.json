@@ -1,0 +1,31 @@
+{
+  "$comment": "Placeholder example. Copy to <repo>/.claude/raid.json and replace every value. Field reference: config.md.",
+  "name": "Example project RAID log",
+  "log_dir": "raid",
+  "template": "raid/TEMPLATE.md",
+  "rubric": "raid/rubric.md",
+  "counters": "raid/.state/counters.json",
+  "id_check_refs": [],
+  "base_branch": "main",
+  "tool_dir": "tools/raid",
+  "commands": {
+    "readme": "python3 render_index.py",
+    "lint": "python3 lint_entries.py",
+    "close": "python3 close.py {ids} --by \"{by}\" --status {status} --note \"{note}\"",
+    "neighbours": "python3 neighbours.py --active-only --out {out}",
+    "check_meeting": "python3 check_meeting.py {file}",
+    "extract": "python3 extract.py --files {file} --out {out}",
+    "extract_force": "python3 extract.py --files {file} --force --out {out}",
+    "publish": "gh workflow run raid-publish"
+  },
+  "meeting_overrides": "tools/raid/config.toml [classification] allow_ids / deny_ids",
+  "review_queue": "raid/.state/review-queue.md",
+  "commit": {
+    "add": "docs: add {id} {title}",
+    "close": "docs: resolve {ids}"
+  },
+  "published": "Confluence: EX space / RAID log",
+  "rules": [
+    "Never set visibility: client; only a human may."
+  ]
+}

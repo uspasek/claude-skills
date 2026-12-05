@@ -1,0 +1,40 @@
+name: README badges
+
+# On every release (a version bump in plugin.json pushed to main), set the
+# two badges at the top of README.md to the new version and today's date.
+on:
+  push:
+    branches: [main]
+    paths: [".claude-plugin/plugin.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  badges:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update badges
+        id: update
+        run: |
+          version=$(jq -r .version .claude-plugin/plugin.json)
+          current=$(grep -o 'latest_version-[0-9][0-9.]*-' README.md | head -1 | sed 's/latest_version-//; s/-$//')
+          if [ "$version" = "$current" ]; then
+            echo "Badges already show $version"
+            exit 0
+          fi
+          released=$(date -u +'%-d_%b_%Y')
+          sed -i -E "s/latest_version-[0-9][0-9.]*-/latest_version-${version}-/; s/released-[0-9]+_[A-Za-z]+_[0-9]{4}-/released-${released}-/" README.md
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "released=$released" >> "$GITHUB_OUTPUT"
+
+      - name: Commit
+        if: steps.update.outputs.version != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "docs: bump README badges to ${{ steps.update.outputs.version }}, released ${{ steps.update.outputs.released }}"
+          git push

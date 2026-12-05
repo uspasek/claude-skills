@@ -1,0 +1,16 @@
+{
+  "name": "mikes-skills",
+  "owner": {
+    "name": "Michael Paslawski"
+  },
+  "metadata": {
+    "description": "Mike's Jira and delivery skills for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "mikes-skills",
+      "source": "./",
+      "description": "Jira and delivery skills, configured per repo: test-ticket, implement-ticket, bug-internal, pr-review, raid, programme-report, envs-diff, investigate, roadmap and promote."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$comment": "Placeholder example. Copy to <repo>/.claude/programme-report.json and replace every value. Field reference: config.md.",
+  "owner": "Alex",
+  "client": "Example Client",
+  "tool": {
+    "dir": "tools/programme-report",
+    "run": "uv run python -m preport",
+    "setup": "uv sync -q"
+  },
+  "deck_name": "Example Client - Programme report_{date}.pptx",
+  "work_dir": ".local/programme-report",
+  "base_branch": "develop",
+  "voice": ".claude/programme-report/voice.md",
+  "deck_notes": ".claude/programme-report/deck-notes.md",
+  "sources": {
+    "meetings": {
+      "download": "cd tools/meetings && uv run python download.py --from-date {from}",
+      "dir": "tools/meetings/data-md",
+      "include": ["Example Client", "Checkout", "Mobile app"],
+      "exclude": ["Do not match on \"programme\" alone: other clients have weekly programme calls too"],
+      "commercial": "Example Client Programme - Weekly",
+      "limit_exit_code": 2,
+      "notes": "File names carry UTC times."
+    },
+    "repo_transcripts": ["docs/inputs/meetings"],
+    "raid_dir": "raid",
+    "jira": {
+      "cloudId": "00000000-0000-0000-0000-000000000000",
+      "jql": "project in (EX) AND (status CHANGED AFTER \"{from}\" OR created >= \"{from}\") ORDER BY updated DESC",
+      "projects": { "EX": "Example web app" }
+    }
+  },
+  "copy_as_is": ["Run Rate Forecast", "Invoice summary"],
+  "never_commit": ["Decks, drafts, history and transcripts: they carry other workstreams and finance"],
+  "client_doc_skill": null
+}

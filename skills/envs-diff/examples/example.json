@@ -1,0 +1,11 @@
+{
+  "$comment": "Placeholder example. Copy to <repo>/.claude/envs-diff.json and replace every value. Field reference: config.md.",
+  "title": "Example Envs Diff",
+  "repo": "service",
+  "envs": [
+    {"name": "DEV", "branch": "develop"},
+    {"name": "UAT", "branch": "uat"},
+    {"name": "PROD", "branch": "main"}
+  ],
+  "out_dir": ".local/envs-diff"
+}

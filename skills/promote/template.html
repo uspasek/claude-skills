@@ -1,0 +1,246 @@
+<title>{{page_title}}</title>
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: an A4 summary sheet, then one sheet per area. On screen the sheets sit on a desk;
+   in print each is a page (page one must fit one A4 page). render.py fills every double-brace slot. */
+:root {
+  --paper: #ffffff;
+  --desk: #eceff3;
+  --ink: #18212d;
+  --ink-2: #435063;
+  --muted: #687487;
+  --rule: #d8dde4;
+  --tint: #f4f6f8;
+  --critical: #b0261c;
+  --critical-soft: #fbedeb;
+  --on-critical: #ffffff;
+  --warning: #87510a;
+  --warning-soft: #fcf1df;
+  --confirm: #2d4a7a;
+  --confirm-soft: #e8edf6;
+  --ok: #2f6748;
+  --ok-soft: #e6f1ea;
+  --link: #22508e;
+  --f-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --f-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --footer: {{footer_css}};
+  font-size: 15px;
+}
+@media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #161c24; --desk: #0e1218; --ink: #e3e8ee; --ink-2: #b4bfcc; --muted: #8b97a7;
+  --rule: #2c3542; --tint: #1c2430;
+  --critical: #ef6a5e; --critical-soft: #3a1c1a; --on-critical: #1a0b09;
+  --warning: #e9b25c; --warning-soft: #33271a; --confirm: #9db7e6; --confirm-soft: #1f2a3d;
+  --ok: #7cc79a; --ok-soft: #1a2e23; --link: #8fb4ec; color-scheme: dark } }
+@media screen { :root[data-theme="dark"] {
+  --paper: #161c24; --desk: #0e1218; --ink: #e3e8ee; --ink-2: #b4bfcc; --muted: #8b97a7;
+  --rule: #2c3542; --tint: #1c2430;
+  --critical: #ef6a5e; --critical-soft: #3a1c1a; --on-critical: #1a0b09;
+  --warning: #e9b25c; --warning-soft: #33271a; --confirm: #9db7e6; --confirm-soft: #1f2a3d;
+  --ok: #7cc79a; --ok-soft: #1a2e23; --link: #8fb4ec; color-scheme: dark } }
+
+@page {
+  size: A4 portrait;
+  margin: 16mm;
+  @bottom-left { content: var(--footer); font: 7.5pt var(--f-sans); color: #687487; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt var(--f-sans); color: #687487; }
+}
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0; background: var(--desk); color: var(--ink);
+  font-family: var(--f-sans); font-size: 1rem; line-height: 1.45;
+  padding-block: 24px 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; justify-items: center;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+code, .mono { font-family: var(--f-mono); font-size: 0.9em; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+
+.sheet {
+  width: 100%; max-width: 860px; min-width: 0;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 4px;
+  padding: clamp(20px, 5vw, 48px) clamp(16px, 5vw, 56px);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; align-content: start;
+}
+.detail { break-before: page; }
+
+/* Masthead */
+.brand { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 1.6rem; }
+.brand:empty { display: none; }
+.logo { max-height: 2.4rem; max-width: 12rem; width: auto; height: auto; }
+.client { margin-left: auto; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.title-row {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1.5rem;
+  padding-bottom: 0.9rem; border-bottom: 2px solid var(--ink);
+}
+h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
+.route { font-size: 1rem; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lede { font-size: 1.2rem; line-height: 1.4; max-width: 46em; }
+
+/* Status words */
+.st {
+  display: inline-block; min-width: 7.6em; padding: 0.18em 0.5em; border-radius: 3px; text-align: center;
+  font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.3; white-space: nowrap;
+  vertical-align: 0.1em;
+}
+.st-critical { background: var(--critical); color: var(--on-critical); }
+.st-warning { background: var(--warning-soft); color: var(--warning); }
+.st-confirm { background: var(--confirm-soft); color: var(--confirm); }
+.st-ok { background: var(--ok-soft); color: var(--ok); }
+
+/* Critical for data team */
+.critical { border: 1.5px solid var(--critical); border-radius: 4px; overflow: hidden; }
+.critical h2 {
+  background: var(--critical-soft); color: var(--critical); padding: 0.45rem 0.8rem;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em;
+}
+.critical table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.9rem; line-height: 1.3; }
+.critical td { padding: 0.4rem 0.7rem; vertical-align: top; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.critical td.obj { width: 34%; font-family: var(--f-mono); font-size: 0.84rem; font-weight: 600; }
+.critical td.kind { width: 18%; font-weight: 600; color: var(--critical); }
+
+/* Banners and notes */
+.banner, .note { display: flex; align-items: baseline; gap: 0.7rem; }
+.banners { display: grid; gap: 0.15rem; }
+.notes { display: grid; gap: 0.15rem; line-height: 1.3; }
+.banners { background: var(--warning-soft); border-radius: 4px; padding: 0.35rem 0.7rem; }
+.banner { font-weight: 600; }
+.banner .st { background: var(--paper); }
+.note { font-size: 0.9rem; color: var(--ink-2); }
+
+/* Summary rows */
+.glance { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.3; }
+.glance th, .glance td { padding: 0.5rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.glance tr:first-child > * { border-top: 1px solid var(--rule); }
+.glance th { width: 9.5rem; font-weight: 700; padding-right: 1rem; }
+.glance td.status { width: 7.2rem; padding-right: 1rem; }
+.glance td.what { font-variant-numeric: tabular-nums; }
+.below { display: block; margin-top: 0.15rem; font-size: 0.86rem; color: var(--ink-2); }
+.nw { white-space: nowrap; }
+
+/* Ticket list */
+.label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.tickets { list-style: none; padding: 0; display: grid; gap: 0.2rem; font-size: 0.88rem; line-height: 1.3; }
+.tickets li { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 0.8rem; align-items: baseline; }
+.tickets .key, .keys a { font-family: var(--f-mono); font-size: 0.86rem; font-weight: 600; white-space: nowrap; }
+.more { font-size: 0.9rem; color: var(--ink-2); }
+.ticket-block { display: grid; gap: 0.5rem; }
+
+/* Detail sheets */
+.sec-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--ink); }
+.sec-head h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.01em; }
+.sec-sub { margin-left: auto; color: var(--ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1rem; font-weight: 700; margin-top: 0.5rem; }
+.none { color: var(--ink-2); }
+.scroll { overflow-x: auto; min-width: 0; }
+.grid { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.86rem; line-height: 1.35; }
+@media screen { .grid { min-width: 680px; } }
+.grid th { text-align: left; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 0.35rem 0.6rem 0.35rem 0; border-bottom: 1px solid var(--ink); }
+.grid td { padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; overflow-wrap: anywhere; }
+.grid tr { break-inside: avoid; }
+.grid code { font-size: 0.95em; }
+.grid .c-st { width: 6.6rem; }
+.grid .c-key { width: 6.4rem; }
+.grid .c-env { width: 6.6rem; }
+.grid .c-short { width: 8rem; }
+.grid .c-obj { width: 34%; }
+.grid .c-half { width: 50%; }
+.ident { font-family: var(--f-mono); font-size: 0.95em; }
+.sub { display: block; color: var(--ink-2); font-size: 0.94em; margin-top: 0.15rem; }
+.pair { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); gap: 0.1rem 0.5rem; }
+.pair span { color: var(--muted); }
+.empty { color: var(--muted); font-style: italic; }
+.keys { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-size: 0.9rem; }
+.names { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-family: var(--f-mono); font-size: 0.84rem; }
+.plain { padding-left: 1.2rem; display: grid; gap: 0.2rem; font-size: 0.9rem; }
+.kv { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.35; }
+.kv th { width: 11rem; text-align: left; font-weight: 600; color: var(--ink-2); padding: 0.4rem 1rem 0.4rem 0; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.kv td { padding: 0.4rem 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+.screen-footer { width: 100%; max-width: 860px; font-size: 0.8rem; color: var(--muted); text-align: center; }
+
+@media (max-width: 560px) {
+  .critical tr, .critical td { display: block; width: auto !important; }
+  .critical td { border-top: 0; padding-block: 0.1rem; }
+  .critical tr { border-top: 1px solid var(--rule); padding-block: 0.4rem; }
+  .glance tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 0.8rem; padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
+  .glance tr:first-child { border-top: 1px solid var(--rule); }
+  .glance th, .glance td, .glance tr:first-child > * { width: auto; padding: 0; border: 0; }
+  .glance td.what { grid-column: 1 / -1; }
+  .tickets li { grid-template-columns: 1fr; gap: 0; }
+  .sec-sub { margin-left: 0; width: 100%; }
+}
+
+@media print {
+  :root { font-size: 9pt; }
+  body { display: block; background: #ffffff; padding: 0; }
+  .sheet { max-width: none; border: 0; border-radius: 0; padding: 0; gap: 2.2mm; }
+  .screen-footer { display: none; }
+  .scroll { overflow: visible; }
+  .glance th, .glance td { padding-block: 0.8mm; }
+  .tickets { gap: 0.1rem; }
+  h2, h3, .sec-head { break-after: avoid; }
+  .critical, .banners { break-inside: avoid; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<section class="sheet page-one" aria-label="Summary">
+  <div class="brand">{{logo}}{{client}}</div>
+  <header class="title-row">
+    <h1>{{title}}</h1>
+    <p class="route">{{route_line}}</p>
+  </header>
+  <p class="lede">{{summary}}</p>
+{{alerts}}
+  <table class="glance" aria-label="Release at a glance">
+    <tbody>
+      <tr class="row"><th scope="row">Data model</th><td class="status">{{data_model_status}}</td><td class="what">{{data_model_text}}</td></tr>
+      <tr class="row"><th scope="row">Configuration</th><td class="status">{{configuration_status}}</td><td class="what">{{configuration_text}}</td></tr>
+      <tr class="row"><th scope="row">Scope</th><td class="status">{{scope_status}}</td><td class="what">{{scope_text}}</td></tr>
+      <tr class="row"><th scope="row">Platform</th><td class="status">{{platform_status}}</td><td class="what">{{platform_text}}</td></tr>
+      <tr class="row"><th scope="row">Testing</th><td class="status">{{testing_status}}</td><td class="what">{{testing_text}}{{testing_below}}</td></tr>
+    </tbody>
+  </table>
+{{gate_notes}}
+{{tickets}}
+</section>
+
+<section class="sheet detail" id="data-model">
+  <header class="sec-head"><h2>Data model</h2>{{data_model_status}}<p class="sec-sub">{{data_model_sub}}</p></header>
+{{data_model_detail}}
+</section>
+
+<section class="sheet detail" id="configuration">
+  <header class="sec-head"><h2>Configuration</h2>{{configuration_status}}<p class="sec-sub">{{configuration_sub}}</p></header>
+{{configuration_detail}}
+</section>
+
+<section class="sheet detail" id="scope">
+  <header class="sec-head"><h2>Scope</h2>{{scope_status}}<p class="sec-sub">{{scope_sub}}</p></header>
+{{scope_detail}}
+</section>
+
+<section class="sheet detail" id="platform">
+  <header class="sec-head"><h2>Platform</h2>{{platform_status}}<p class="sec-sub">{{platform_sub}}</p></header>
+{{platform_detail}}
+</section>
+
+<section class="sheet detail" id="testing">
+  <header class="sec-head"><h2>Testing</h2>{{testing_status}}<p class="sec-sub">{{testing_sub}}</p></header>
+{{testing_detail}}
+</section>
+
+<section class="sheet detail" id="reference">
+  <header class="sec-head"><h2>Reference</h2></header>
+{{reference_detail}}
+</section>
+
+<footer class="screen-footer">{{footer}}</footer>

@@ -1,0 +1,45 @@
+{
+  "$comment": "Placeholder example. Copy to <repo>/.claude/promote.json and replace every value. Field reference: config.md.",
+  "title": "Example Promotion",
+  "client_name": "Example Client",
+  "logo": "docs/logo.svg",
+  "envs": [
+    {"name": "TEST", "branch": "develop", "values_files": ["charts/app/values-test.yaml"], "url": "https://app-test.example.com"},
+    {"name": "UAT", "branch": "uat", "values_files": ["charts/app/values-uat.yaml"], "url": "https://app-uat.example.com"},
+    {"name": "PROD", "branch": "master", "values_files": ["charts/app/values-prod.yaml"], "url": "https://app.example.com"}
+  ],
+  "jira": {
+    "site": "example.atlassian.net",
+    "cloudId": "00000000-0000-0000-0000-000000000000",
+    "project": "EX",
+    "key_pattern": "EX-[0-9]+",
+    "fix_version": "1.0.0",
+    "tested_statuses": {"UAT": ["QA Approved"], "PROD": ["UAT Approved"]}
+  },
+  "ci": {"check_name": "test"},
+  "schema": {
+    "migrate_cmd": "CARGO_TARGET_DIR=\"$PROMOTE_REPO/target\" cargo run --bin migrate -- up",
+    "postgres_url": "postgres://postgres:postgres@localhost:5432/postgres",
+    "migrations_path": "migration/src",
+    "psql": "psql",
+    "migrations_table": "seaql_migrations",
+    "critical_action": "Tell the data team before release and agree the change date",
+    "down_refuses_pattern": "refuses"
+  },
+  "env": {
+    "values_path": "chart.env",
+    "secrets_path": "chart.envSecrets",
+    "example_file": ".env.example",
+    "read_patterns": ["env::var\\(\\s*\"([A-Z0-9_]+)\"", "env!\\(\\s*\"([A-Z0-9_]+)\""],
+    "read_exclude": ["tests/", "test/"],
+    "external": [{"name": "SMTP_HOST", "owner": "platform team"}],
+    "intentional_differences": [{"name": "APP_ENVIRONMENT", "envs": ["TEST", "UAT", "PROD"], "reason": "names the environment"}],
+    "secret_pattern": "SECRET|TOKEN|PASSWORD|KEY|DSN"
+  },
+  "platform": {
+    "paths": ["charts/*/templates/", "charts/*/Chart.yaml", "charts/*/Chart.lock", ".github/workflows/", "Dockerfile", "docker-compose"]
+  },
+  "out_dir": ".local/promote",
+  "chrome_path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "notes": ["Tell the data team before a production release that changes the schema."]
+}

@@ -1,0 +1,32 @@
+{
+  "$comment": "Placeholder example. Copy to <repo>/.claude/bug-internal.json and replace every value. Field reference: config.md.",
+  "name": "Example web app (EX)",
+  "jira": {
+    "site": "https://your-site.atlassian.net",
+    "cloudId": "00000000-0000-0000-0000-000000000000",
+    "project": "EX",
+    "issue_type": "Bug",
+    "parent_epic": "EX-1",
+    "labels": ["internal-qa"],
+    "keychain_service": "jira-api-token",
+    "epics_jql": "project = EX AND issuetype = Epic ORDER BY key ASC"
+  },
+  "envs": [
+    { "token": "DEV", "meaning": "Deployed automatically on merge to develop. Disposable" },
+    { "token": "UAT", "meaning": "The client's acceptance environment" },
+    { "token": "PROD", "meaning": "Live" }
+  ],
+  "local_env_note": "Local is not a bug environment. Ask whether it reproduces on DEV before raising anything.",
+  "promotion_doc": "docs/environments.md",
+  "surfaces": [
+    { "name": "Browser", "meaning": "The URL opened directly in a browser", "notes": "Also get the browser, and for layout bugs whether device emulation was on and at what viewport." },
+    { "name": "Mobile app", "meaning": "The native app shell on a phone or emulator", "notes": "An emulator-only defect can be the emulator. Confirm on another surface before rewriting anything." }
+  ],
+  "duplicate_search_paths": [],
+  "priorities": [
+    { "name": "Highest", "when": "Blocks the whole journey or a release, no workaround" },
+    { "name": "High", "when": "A core journey is broken, or a workaround exists but is not obvious" },
+    { "name": "Medium", "when": "Real problem, journey still completes", "default": true },
+    { "name": "Low", "when": "Cosmetic, copy, or edge case with no user impact" }
+  ]
+}

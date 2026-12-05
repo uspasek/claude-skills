@@ -1,0 +1,68 @@
+{
+  "project": {
+    "title": "Example Service",
+    "client_name": "",
+    "logo": null
+  },
+  "hop": {
+    "source_env": "TEST",
+    "target_envs": [
+      "UAT"
+    ],
+    "source_branch": "develop",
+    "target_branch": "uat",
+    "source_sha": "1c3e5a7b9d0f2a4c6e8b0d1f3a5c7e9b1d3f5a7c",
+    "target_sha": "7e9b1d3f5a7c1c3e5a7b9d0f2a4c6e8b0d1f3a5c",
+    "base_sha": "7e9b1d3f5a7c1c3e5a7b9d0f2a4c6e8b0d1f3a5c",
+    "date": "2026-11-20",
+    "previous_promotion_date": null,
+    "gap_days": null
+  },
+  "gates": [],
+  "data_model": {
+    "verified": true,
+    "unverified_reason": null,
+    "changes": [],
+    "migrations": []
+  },
+  "configuration": {
+    "changed": [],
+    "gaps": [],
+    "read_never_set": [],
+    "set_never_read": [],
+    "confirm": [],
+    "intentional": [],
+    "unreadable": []
+  },
+  "scope": {
+    "prs": [
+      {
+        "number": 512,
+        "title": "chore: update development dependencies",
+        "url": "https://github.com/example-org/example-service/pull/512",
+        "keys": []
+      }
+    ],
+    "tickets": [],
+    "shipped_not_tagged": [],
+    "tagged_not_shipped": [],
+    "no_ticket_prs": [
+      512
+    ],
+    "already_released": []
+  },
+  "platform": {
+    "changes": [],
+    "chart_dependency_changes": []
+  },
+  "testing": {
+    "ci": {
+      "check_name": "test",
+      "verdict": "passed",
+      "url": "https://ci.example.com/example-service/runs/90114"
+    },
+    "tested_count": 0,
+    "ticket_count": 0,
+    "below_required": []
+  }
+}

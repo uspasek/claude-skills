@@ -1,0 +1,538 @@
+{
+  "project": {
+    "title": "Example Service",
+    "client_name": "Example Client",
+    "logo": null
+  },
+  "hop": {
+    "source_env": "UAT",
+    "target_envs": [
+      "STAGING",
+      "PROD"
+    ],
+    "source_branch": "uat",
+    "target_branch": "master",
+    "source_sha": "4f9c2a7d1e3b5c6a8d0e2f4a6b8c0d1e3f5a7b9c",
+    "target_sha": "9a1b3c5d7e9f0a2b4c6d8e0f1a3b5c7d9e1f3a5b",
+    "base_sha": "9a1b3c5d7e9f0a2b4c6d8e0f1a3b5c7d9e1f3a5b",
+    "date": "2026-11-20",
+    "previous_promotion_date": "2026-10-23",
+    "gap_days": 28
+  },
+  "gates": [
+    {
+      "name": "no_open_promotion",
+      "level": "WARNING",
+      "detail": "branch sync-merge-uat-master on origin already exists"
+    }
+  ],
+  "data_model": {
+    "verified": true,
+    "unverified_reason": null,
+    "changes": [
+      {
+        "id": "dm-1",
+        "level": "CRITICAL",
+        "kind": "column_removed",
+        "table": "booking_line_items",
+        "column": "legacy_discount_code",
+        "before": "text",
+        "after": "",
+        "action": "Reset the warehouse stream for this table before the next sync"
+      },
+      {
+        "id": "dm-2",
+        "level": "CRITICAL",
+        "kind": "column_renamed",
+        "table": "member_preferences",
+        "column": "notify_sms",
+        "before": "notify_sms",
+        "after": "sms_opt_in",
+        "action": "Reset the warehouse stream for this table before the next sync"
+      },
+      {
+        "id": "dm-3",
+        "level": "CRITICAL",
+        "kind": "column_type_changed",
+        "table": "manual_booking_details_archive",
+        "column": "external_payment_reference_detail",
+        "before": "character varying(64)",
+        "after": "text",
+        "action": "Reset the warehouse stream for this table before the next sync"
+      },
+      {
+        "id": "dm-4",
+        "level": "WARNING",
+        "kind": "column_not_null",
+        "table": "bookings",
+        "column": "confirmed_at",
+        "before": "nullable",
+        "after": "not null",
+        "action": ""
+      },
+      {
+        "id": "dm-5",
+        "level": "WARNING",
+        "kind": "check_changed",
+        "table": "bookings",
+        "column": "bookings_status_check",
+        "before": "CHECK ((status)::text = ANY ((ARRAY['PENDING'::character varying, 'CONFIRMED'::character varying, 'CANCELLED'::character varying])::text[]))",
+        "after": "CHECK ((status)::text = ANY ((ARRAY['PENDING'::character varying, 'CONFIRMING'::character varying, 'CONFIRMED'::character varying, 'CANCELLED'::character varying])::text[]))",
+        "action": ""
+      },
+      {
+        "id": "dm-6",
+        "level": "OK",
+        "kind": "table_added",
+        "table": "booking_history",
+        "column": "",
+        "before": "",
+        "after": "",
+        "action": ""
+      },
+      {
+        "id": "dm-7",
+        "level": "OK",
+        "kind": "column_added",
+        "table": "events",
+        "column": "max_tickets_per_member",
+        "before": "",
+        "after": "integer",
+        "action": ""
+      },
+      {
+        "id": "dm-8",
+        "level": "OK",
+        "kind": "view_added",
+        "table": "event_sold_counts",
+        "column": "",
+        "before": "",
+        "after": "",
+        "action": ""
+      }
+    ],
+    "migrations": [
+      {
+        "name": "m20261101_000001_create_booking_history.rs",
+        "roll_forward_only": true
+      },
+      {
+        "name": "m20261105_000002_add_max_tickets_per_member.rs",
+        "roll_forward_only": false
+      },
+      {
+        "name": "m20261110_000003_drop_legacy_discount_code.rs",
+        "roll_forward_only": true
+      },
+      {
+        "name": "m20261112_000004_rename_notify_sms_and_widen_reference.rs",
+        "roll_forward_only": false
+      }
+    ]
+  },
+  "configuration": {
+    "changed": [
+      {
+        "id": "cfg-1",
+        "name": "CANCELLATION_EMAIL_DELIVERY",
+        "env": "STAGING",
+        "before": "",
+        "after": "enabled",
+        "secret": false
+      },
+      {
+        "id": "cfg-2",
+        "name": "CANCELLATION_EMAIL_DELIVERY",
+        "env": "PROD",
+        "before": "",
+        "after": "disabled",
+        "secret": false
+      },
+      {
+        "id": "cfg-3",
+        "name": "MEMBER_RESEND_DELAY_SECS",
+        "env": "PROD",
+        "before": "600",
+        "after": "900",
+        "secret": false
+      },
+      {
+        "id": "cfg-4",
+        "name": "PAYMENTS_API_TOKEN",
+        "env": "PROD",
+        "before": "",
+        "after": "ex-secret-value-7781",
+        "secret": true
+      },
+      {
+        "id": "cfg-5",
+        "name": "LEGACY_CACHE_TTL",
+        "env": "example",
+        "before": "300",
+        "after": "",
+        "secret": false
+      }
+    ],
+    "gaps": [
+      {
+        "id": "gap-1",
+        "name": "REPORTING_EXPORT_BUCKET",
+        "set_in": [
+          "UAT",
+          "STAGING"
+        ],
+        "missing_in": [
+          "PROD"
+        ]
+      }
+    ],
+    "read_never_set": [
+      "FEATURE_WAITLIST"
+    ],
+    "set_never_read": [
+      "LEGACY_CACHE_TTL"
+    ],
+    "confirm": [
+      {
+        "id": "sec-1",
+        "name": "PAYMENTS_API_TOKEN",
+        "env": "STAGING",
+        "where": "vault: example-service/payments/api-token",
+        "owner": ""
+      },
+      {
+        "id": "sec-2",
+        "name": "PAYMENTS_API_TOKEN",
+        "env": "PROD",
+        "where": "vault: example-service/payments/api-token",
+        "owner": ""
+      },
+      {
+        "id": "sec-3",
+        "name": "SMTP_HOST",
+        "env": "PROD",
+        "where": "platform",
+        "owner": "platform team"
+      }
+    ],
+    "intentional": [
+      {
+        "name": "APP_ENVIRONMENT",
+        "envs": [
+          "STAGING",
+          "PROD"
+        ],
+        "reason": "names the environment"
+      }
+    ],
+    "unreadable": []
+  },
+  "scope": {
+    "prs": [
+      {
+        "number": 441,
+        "title": "feat: EX-101 member self service cancellation with refund",
+        "url": "https://github.com/example-org/example-service/pull/441",
+        "keys": [
+          "EX-101"
+        ]
+      },
+      {
+        "number": 442,
+        "title": "feat: EX-102 cancellation email journey trigger",
+        "url": "https://github.com/example-org/example-service/pull/442",
+        "keys": [
+          "EX-102"
+        ]
+      },
+      {
+        "number": 443,
+        "title": "feat: EX-103 dashboard revenue tile shows confirmed paid bookings",
+        "url": "https://github.com/example-org/example-service/pull/443",
+        "keys": [
+          "EX-103"
+        ]
+      },
+      {
+        "number": 444,
+        "title": "feat: EX-104 other bookings for this event section",
+        "url": "https://github.com/example-org/example-service/pull/444",
+        "keys": [
+          "EX-104"
+        ]
+      },
+      {
+        "number": 445,
+        "title": "feat: EX-105 ticket sales switch per ticket type",
+        "url": "https://github.com/example-org/example-service/pull/445",
+        "keys": [
+          "EX-105"
+        ]
+      },
+      {
+        "number": 446,
+        "title": "feat: EX-106 export: add updated_at and ticket_types columns",
+        "url": "https://github.com/example-org/example-service/pull/446",
+        "keys": [
+          "EX-106"
+        ]
+      },
+      {
+        "number": 447,
+        "title": "feat: EX-107 bookings filter chips casing",
+        "url": "https://github.com/example-org/example-service/pull/447",
+        "keys": [
+          "EX-107"
+        ]
+      },
+      {
+        "number": 448,
+        "title": "feat: EX-108 discard standalone draft deletes event",
+        "url": "https://github.com/example-org/example-service/pull/448",
+        "keys": [
+          "EX-108"
+        ]
+      },
+      {
+        "number": 449,
+        "title": "feat: EX-109 resend tickets cooldown copy",
+        "url": "https://github.com/example-org/example-service/pull/449",
+        "keys": [
+          "EX-109"
+        ]
+      },
+      {
+        "number": 450,
+        "title": "feat: EX-110 remove legacy discount code column",
+        "url": "https://github.com/example-org/example-service/pull/450",
+        "keys": [
+          "EX-110"
+        ]
+      },
+      {
+        "number": 451,
+        "title": "feat: EX-111 rename sms opt in preference",
+        "url": "https://github.com/example-org/example-service/pull/451",
+        "keys": [
+          "EX-111"
+        ]
+      },
+      {
+        "number": 452,
+        "title": "feat: EX-112 widen external payment reference",
+        "url": "https://github.com/example-org/example-service/pull/452",
+        "keys": [
+          "EX-112"
+        ]
+      },
+      {
+        "number": 453,
+        "title": "feat: EX-113 waitlist feature flag scaffolding",
+        "url": "https://github.com/example-org/example-service/pull/453",
+        "keys": [
+          "EX-113"
+        ]
+      },
+      {
+        "number": 454,
+        "title": "feat: EX-114 bump base image and chart dependency",
+        "url": "https://github.com/example-org/example-service/pull/454",
+        "keys": [
+          "EX-114"
+        ]
+      },
+      {
+        "number": 455,
+        "title": "chore: tidy CI cache keys",
+        "url": "https://github.com/example-org/example-service/pull/455",
+        "keys": []
+      }
+    ],
+    "tickets": [
+      {
+        "id": "EX-101",
+        "key": "EX-101",
+        "url": "https://example.atlassian.net/browse/EX-101",
+        "summary": "Member self service cancellation with refund",
+        "status": "UAT Approved",
+        "tested": true,
+        "qa_comment_url": "https://example.atlassian.net/browse/EX-101?focusedCommentId=9001"
+      },
+      {
+        "id": "EX-102",
+        "key": "EX-102",
+        "url": "https://example.atlassian.net/browse/EX-102",
+        "summary": "Cancellation email journey trigger",
+        "status": "UAT Approved",
+        "tested": true,
+        "qa_comment_url": null
+      },
+      {
+        "id": "EX-103",
+        "key": "EX-103",
+        "url": "https://example.atlassian.net/browse/EX-103",
+        "summary": "Dashboard revenue tile shows confirmed paid bookings",
+        "status": "UAT Approved",
+        "tested": true,
+        "qa_comment_url": "https://example.atlassian.net/browse/EX-103?focusedCommentId=9003"
+      },
+      {
+        "id": "EX-104",
+        "key": "EX-104",
+        "url": "https://example.atlassian.net/browse/EX-104",
+        "summary": "Other bookings for this event section",
+        "status": "UAT Approved",
+        "tested": true,
+        "qa_comment_url": null
+      },
+      {
+        "id": "EX-105",
+        "key": "EX-105",
+        "url": "https://example.atlassian.net/browse/EX-105",
+        "summary": "Ticket sales switch per ticket type",
+        "status": "UAT Approved",
+        "tested": true,
+        "qa_comment_url": null
+      },
+      {
+        "id": "EX-106",
+        "key": "EX-106",
+        "url": "https://example.atlassian.net/browse/EX-106",
+        "summary": "Export: add updated_at and ticket_types columns",
+        "status": "UAT Approved",
+        "tested": true,
+        "qa_comment_url": null
+      },
+      {
+        "id": "EX-107",
+        "key": "EX-107",
+        "url": "https://example.atlassian.net/browse/EX-107",
+        "summary": "Bookings filter chips casing",
+        "status": "UAT Approved",
+        "tested": true,
+        "qa_comment_url": null
+      },
+      {
+        "id": "EX-108",
+        "key": "EX-108",
+        "url": "https://example.atlassian.net/browse/EX-108",
+        "summary": "Discard standalone draft deletes event",
+        "status": "UAT Approved",
+        "tested": true,
+        "qa_comment_url": null
+      },
+      {
+        "id": "EX-109",
+        "key": "EX-109",
+        "url": "https://example.atlassian.net/browse/EX-109",
+        "summary": "Resend tickets cooldown copy",
+        "status": "In QA",
+        "tested": false,
+        "qa_comment_url": null
+      },
+      {
+        "id": "EX-110",
+        "key": "EX-110",
+        "url": "https://example.atlassian.net/browse/EX-110",
+        "summary": "Remove legacy discount code column",
+        "status": "UAT Approved",
+        "tested": true,
+        "qa_comment_url": null
+      },
+      {
+        "id": "EX-111",
+        "key": "EX-111",
+        "url": "https://example.atlassian.net/browse/EX-111",
+        "summary": "Rename SMS opt in preference",
+        "status": "UAT Approved",
+        "tested": true,
+        "qa_comment_url": null
+      },
+      {
+        "id": "EX-112",
+        "key": "EX-112",
+        "url": "https://example.atlassian.net/browse/EX-112",
+        "summary": "Widen external payment reference",
+        "status": "UAT Approved",
+        "tested": true,
+        "qa_comment_url": null
+      },
+      {
+        "id": "EX-113",
+        "key": "EX-113",
+        "url": "https://example.atlassian.net/browse/EX-113",
+        "summary": "Waitlist feature flag scaffolding",
+        "status": "In QA",
+        "tested": false,
+        "qa_comment_url": null
+      },
+      {
+        "id": "EX-114",
+        "key": "EX-114",
+        "url": "https://example.atlassian.net/browse/EX-114",
+        "summary": "Bump base image and chart dependency",
+        "status": "UAT Approved",
+        "tested": true,
+        "qa_comment_url": null
+      }
+    ],
+    "shipped_not_tagged": [
+      "EX-113"
+    ],
+    "tagged_not_shipped": [
+      "EX-120"
+    ],
+    "no_ticket_prs": [
+      455
+    ],
+    "already_released": [
+      {
+        "number": 438,
+        "title": "fix: EX-98 refund rounding on partial cancellations",
+        "url": "https://github.com/example-org/example-service/pull/438",
+        "keys": [
+          "EX-98"
+        ]
+      }
+    ]
+  },
+  "platform": {
+    "changes": [
+      {
+        "id": "plat-1",
+        "path": "charts/example-service/templates/deployment.yaml",
+        "kind": "chart"
+      },
+      {
+        "id": "plat-2",
+        "path": "charts/example-service/Chart.yaml",
+        "kind": "chart"
+      },
+      {
+        "id": "plat-3",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow"
+      }
+    ],
+    "chart_dependency_changes": [
+      {
+        "name": "common-chart",
+        "before": "1.4.0",
+        "after": "1.5.2"
+      }
+    ]
+  },
+  "testing": {
+    "ci": {
+      "check_name": "test",
+      "verdict": "passed",
+      "url": "https://ci.example.com/example-service/runs/88213"
+    },
+    "tested_count": 12,
+    "ticket_count": 14,
+    "below_required": [
+      "EX-109",
+      "EX-113"
+    ]
+  }
+}

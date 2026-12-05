@@ -1,0 +1,68 @@
+{
+  "$comment": "Placeholder example. Copy to <repo>/.claude/implement-ticket.json and replace every value. Field reference: config.md.",
+  "name": "Example web app (EX)",
+  "jira": {
+    "site": "https://your-site.atlassian.net",
+    "cloudId": "00000000-0000-0000-0000-000000000000",
+    "project": "EX"
+  },
+  "base_branch": "develop",
+  "branches": {
+    "Bug": "bugfix/{key}/{desc}",
+    "default": "feature/{key}/{desc}"
+  },
+  "statuses": {
+    "in_progress": {
+      "status": "In Progress",
+      "transition": "21"
+    },
+    "in_review": {
+      "status": "In Review",
+      "transition": "31"
+    },
+    "ready_for_qa": {
+      "status": "Ready for QA",
+      "transition": "41"
+    },
+    "ready_for_uat": {
+      "status": "Ready for UAT",
+      "transition": "51"
+    }
+  },
+  "owned_by_others": [
+    "In QA",
+    "QA Approved",
+    "QA Failed",
+    "In UAT",
+    "UAT Approved",
+    "UAT Failed",
+    "Done"
+  ],
+  "failed_statuses": [
+    "QA Failed",
+    "UAT Failed"
+  ],
+  "promoted_branch": "origin/uat",
+  "changelog": "Add ONE line for this change under `## Unreleased` in CHANGELOG.md, in the right section, by hand.",
+  "commit_rules": [
+    "Conventional Commits subject with the ticket key"
+  ],
+  "comment_rules": [
+    "Name environments as the team does (QA, UAT)"
+  ],
+  "notes": [
+    "A new worktree needs `npm ci` and a copy of the main worktree's `.env` (gitignored)."
+  ],
+  "tidy": {
+    "max_cleanups": 6,
+    "max_lines": 200,
+    "max_share": 0.5,
+    "metrics": "Optional: a command or report path giving per-function complexity and a hotspot list.",
+    "exclude": [
+      "src/generated/**"
+    ],
+    "rules": [
+      "Run `npm run lint` after every tidy commit."
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "summary": "This release lets members cancel their own bookings, adds live sales figures for event managers and changes three warehouse columns.",
+  "lines": {
+    "EX-101": "Members can cancel a booking themselves up to a day before the event and get their money back automatically.",
+    "EX-102": "Members receive a cancellation email that confirms the refund and the reason the booking was cancelled.",
+    "EX-103": "Event managers see revenue, tickets sold and remaining capacity for an event, refreshed every minute.",
+    "EX-104": "A member viewing a booking also sees their other bookings for the same event, newest first.",
+    "EX-105": "Managers can pause and resume sales of a single ticket type without pausing the whole event.",
+    "EX-106": "The bookings export gains a last updated time and the ticket types on each booking, for incremental loads.",
+    "EX-107": "Booking filter labels now read the same way across every filter.",
+    "EX-108": "Discarding a draft event that was never published now removes it instead of showing an error.",
+    "EX-109": "The resend tickets button explains how long a member must wait before trying again.",
+    "EX-110": "The unused legacy discount code is removed from booking lines, so reports no longer show an always empty column.",
+    "EX-111": "The SMS preference is renamed to match the wording members see in the app.",
+    "EX-112": "External payment references can now hold the full reference from the payment provider, with no length limit.",
+    "EX-113": "Groundwork for a future waitlist, switched off in every environment until it is ready.",
+    "EX-114": "The service runs on an updated base image and a newer version of the shared deployment chart.",
+    "dm-4": "Every booking now records when it was confirmed, so the confirmation time is always present.",
+    "dm-5": "Bookings gain a short lived Confirming status while a payment is being taken.",
+    "plat-1": "The service now waits for a successful health check before it receives traffic.",
+    "plat-2": "The deployment uses version 1.5.2 of the shared chart.",
+    "plat-3": "Automated tests run on every pull request with a faster dependency cache."
+  }
+}
